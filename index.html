@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nucleotide Sequence Analysis App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Nucleotide Sequence Analysis App</h1>
+        <p class="subtitle">
+          Analyze DNA or RNA sequences for length, composition, GC content, reverse complement, and translation preview.
+        </p>
+
+        <form id="analysis-form" class="form-grid">
+          <label for="seq_type">Sequence type</label>
+          <select id="seq_type" required>
+            <option value="DNA" selected>DNA</option>
+            <option value="RNA">RNA</option>
+          </select>
+
+          <label for="sequence">Nucleotide sequence</label>
+          <textarea
+            id="sequence"
+            rows="6"
+            placeholder="Example DNA: ATGCGTAACTGA&#10;Example RNA: AUGCGUAACUGA"
+            required
+          ></textarea>
+
+          <button type="submit">Analyze Sequence</button>
+        </form>
+
+        <div id="result" class="result hidden"></div>
+        <div id="error" class="error hidden"></div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
